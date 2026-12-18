@@ -1,0 +1,147 @@
+{% load static humanize %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet IA S1 • Observatoire IRVE Île-de-France</title>
+<link rel="stylesheet" href="{% static 'observatoire/main.css' %}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+<link rel="stylesheet" href="{% static 'observatoire/carte.css' %}">
+<script src="{% static 'observatoire/hero.js' %}" defer></script>
+<script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+<script src="{% static 'observatoire/carte.js' %}" defer></script>
+<script src="{% static 'vendor/plotly.min.js' %}"></script>
+</head>
+<body>
+<a class="skip" href="#indicateurs">Aller au contenu</a>
+<nav class="topbar" aria-label="Navigation principale">
+  <a class="brand" href="#top"><span class="brand-bolt" aria-hidden="true">⚡</span><span><strong>Observatoire IRVE</strong><small>Île-de-France · Projet IA S1</small></span></a>
+  <div class="topbar-links"><a href="#carte">Carte</a><a href="#comparaison">Comparaison</a><a href="#ml">Estimation 2027</a><a href="#qualite">Qualité</a><a href="#methode">Méthode</a></div>
+  <span class="mode-chip {% if statut.fictif %}demo{% else %}officiel{% endif %}">{% if statut.fictif %}● Démonstration{% else %}● Données officielles{% endif %}</span>
+</nav>
+
+<header class="intro" id="top" aria-labelledby="hero-title">
+  <video class="intro-video" id="intro-video" autoplay muted loop playsinline preload="auto"
+         poster="{% static 'observatoire/video/intro-recharge-idf-poster.jpg' %}" aria-hidden="true">
+    <source src="{% static 'observatoire/video/intro-recharge-idf.mp4' %}" type="video/mp4">
+  </video>
+  <div class="intro-shade" aria-hidden="true"></div>
+  <div class="intro-content">
+    <p class="intro-eyebrow"><span class="pulse" aria-hidden="true"></span> Aide à la décision · cofinancement 2027</p>
+    <h1 id="hero-title">La recharge électrique en Île-de-France, <em>département par département.</em></h1>
+    <p class="intro-lead">Points de charge publics, dynamique du parc électrique, ratios par habitant et estimation 2027 : comparez les huit départements avec des sources officielles et des limites affichées.</p>
+    <div class="intro-actions">
+      <a class="btn-glow" href="{% if manque_donnees %}#preparer-donnees{% else %}#indicateurs{% endif %}">Explorer le dashboard <span aria-hidden="true">→</span></a>
+      <a class="btn-ghost" href="#methode">Comprendre la méthode</a>
+    </div>
+    <dl class="intro-stats">
+      <div><dt>Départements</dt><dd>8</dd></div>
+      {% if not manque_donnees %}<div><dt>Points publics</dt><dd>{{ total_pdc|intcomma }}</dd></div>
+      <div><dt>VP électriques</dt><dd>{{ total_ve|intcomma }}</dd></div>{% endif %}
+      <div><dt>Horizon</dt><dd>2027</dd></div>
+    </dl>
+  </div>
+  <button class="intro-motion" type="button" aria-controls="intro-video" hidden><span data-motion-icon aria-hidden="true">❚❚</span> <span data-motion-label>Pause</span></button>
+  <p class="intro-credit">Animation originale : contours IGN réels, lumières décoratives (pas des bornes réelles).</p>
+  <a class="intro-scroll" href="#indicateurs" aria-label="Descendre vers le dashboard"><span></span></a>
+</header>
+
+<main class="page">
+ {% if statut.fictif %}<div class="alert"><b>⚠ MODE DÉMONSTRATION — DONNÉES FICTIVES</b><span>Ces valeurs permettent uniquement de tester le code, les graphiques et la carte. Aucune recommandation territoriale ne peut en être déduite.</span></div>{% else %}<div class="alert success"><b>✓ Données issues du traitement des fichiers officiels</b><span>Vérifier les dates des sources, leur qualité et les écarts de référentiel avant décision.</span></div>{% endif %}
+ {% if manque_donnees %}
+ <section class="panel" id="preparer-donnees"><h2>Préparer les données pour démarrer</h2><p>Ouvre <code>01_analyse_bornes_IDF.ipynb</code> dans VS Code puis clique sur <b>Run All</b> (ou lance <code>04_EXECUTER_ANALYSES_WINDOWS.bat</code>). Django utilise les fichiers créés dans <code>resultats/</code>.</p>{% if erreur %}<p class="form-error">{{ erreur }}</p>{% endif %}</section>
+ {% else %}
+ <section class="kpi-grid" id="indicateurs" aria-label="Indicateurs clés de la sélection">
+   <div class="kpi"><span>Points de charge publics</span><strong>{{ total_pdc|intcomma }}</strong><small>Accès libre · extraction IRVE du {{ statut.date_irve|default:"?" }}</small><i>⚡</i></div>
+   <div class="kpi"><span>Voitures 100 % électriques</span><strong>{{ total_ve|intcomma }}</strong><small>Parc au 01/01/{{ annee_recente }} (SDES)</small><i>◉</i></div>
+   <div class="kpi"><span>Départements affichés</span><strong>{{ total_departements }}</strong><small>{% if filtres.actif %}Filtres avancés appliqués{% else %}75, 77, 78, 91, 92, 93, 94, 95{% endif %}</small><i>▦</i></div>
+   <div class="kpi accent"><span>Objectif du projet</span><strong>2027</strong><small>Priorités à examiner, pas de décision automatique</small><i>↗</i></div>
+ </section>
+
+ <form id="carte-criteria" class="panel filters" method="get" action="#carte" aria-label="Filtres du dashboard">
+   <div class="filters-main">
+     <label>Critère de comparaison
+       <select name="critere">{% for code, label in criteres.items %}<option value="{{ code }}" {% if code == critere %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+     </label>
+     <input type="hidden" name="dep" value="{{ departement }}">
+     <button type="submit" class="btn-primary">Appliquer</button>
+     <a class="btn-secondary" href="?#carte">↺ Réinitialiser</a>
+   </div>
+   <details {% if filtres.actif or filtres.erreurs %}open{% endif %}>
+     <summary>⚙ Filtres avancés</summary>
+     <div class="filters-grid">
+       <fieldset><legend>Départements</legend>
+         {% for code, nom in deps_tous.items %}<label class="check"><input type="checkbox" name="deps" value="{{ code }}" {% if code in filtres.deps %}checked{% endif %}> {{ code }} · {{ nom }}</label>{% endfor %}
+       </fieldset>
+       <div class="filters-fields">
+         <label>Ordre de classement
+           <select name="ordre">
+             <option value="priorite" {% if filtres.ordre == "priorite" %}selected{% endif %}>Sens de lecture du critère (valeurs qui attirent l'attention d'abord)</option>
+             <option value="asc" {% if filtres.ordre == "asc" %}selected{% endif %}>Croissant</option>
+             <option value="desc" {% if filtres.ordre == "desc" %}selected{% endif %}>Décroissant</option>
+           </select></label>
+         <div class="inline-fields">
+           <label>Seuil minimum <input type="number" step="any" name="seuil_min" value="{{ filtres.seuil_min|default_if_none:'' }}" placeholder="aucun"></label>
+           <label>Seuil maximum <input type="number" step="any" name="seuil_max" value="{{ filtres.seuil_max|default_if_none:'' }}" placeholder="aucun"></label>
+         </div>
+         <small>Les seuils s'appliquent au critère choisi, dans son unité affichée.</small>
+         <label>N pour le ratio « points pour N VE »
+           <input type="number" name="n" min="1" step="1" value="{{ filtres.n }}" inputmode="numeric"></label>
+         <small>N = 100, 1 000, 100 000… : l'échelle change, jamais le classement.</small>
+       </div>
+     </div>
+   </details>
+   {% for e in filtres.erreurs %}<p class="form-error" role="alert">{{ e }}</p>{% endfor %}
+ </form>
+
+ <section class="panel" id="carte">
+   <div class="panel-header"><div><span class="eyebrow dark">EXPLORATION SPATIALE</span><h2>Explorez l'Île-de-France <span class="icon-inline">⚡</span></h2><p>Cliquez sur un département. Les départements hors sélection sont grisés.</p></div></div>
+   <div class="map-area">{{ carte_html|safe }}</div>
+   <div class="map-bottom"><span class="hint">Recherchez une adresse en haut à gauche · vignette Plan/Satellite en bas à gauche · Ctrl + molette pour zoomer · autres fonds dans « Thème de la carte » · {% if carte_contours %}Contours administratifs réels, millésime 2026{% else %}Contours non disponibles{% endif %}</span><span class="hint">Décochez « Données par département » pour voir uniquement les rues.</span></div>
+ </section>
+
+ <section class="selection" id="analyse"><div class="section-title"><span class="eyebrow dark">LECTURE DÉPARTEMENTALE</span><h2>Focus : <span data-focus="nom">{{ selected.nom }}</span> (<span data-focus="departement">{{ selected.departement }}</span>)</h2></div>
+ <div class="selection-grid">
+   <div><span>Points publics (instantané)</span><strong data-focus="points_charge">{{ selected.points_charge|floatformat:0 }}</strong></div>
+   <div><span>Évolution des points {{ annee_precedente }}→{{ annee_recente }}</span><strong data-focus="evolution_points_pct">{{ selected.evolution_points_pct|floatformat:1 }} %</strong></div>
+   <div><span>Parc de VP électriques</span><strong data-focus="ve_recent">{{ selected.ve_recent|floatformat:0 }}</strong></div>
+   <div><span>Évolution du parc</span><strong data-focus="evolution_ve_pct">{{ selected.evolution_ve_pct|floatformat:1 }} %</strong></div>
+   <div><span>{{ criteres.points_pour_100_ve }}</span><strong data-focus="points_pour_100_ve">{{ selected.points_pour_100_ve|floatformat:2 }}</strong></div>
+ </div></section>
+
+ <div class="grid-charts"><section class="panel compact"><div class="panel-header"><div><span class="eyebrow dark">COMPARAISON</span><h2>{{ nom_critere }}</h2></div></div>{{ barres_html|safe }}{% if not barres_html %}<p>Aucun département ne correspond aux filtres.</p>{% endif %}</section><section class="panel compact"><div class="panel-header"><div><span class="eyebrow dark">RELATION ENTRE INDICATEURS</span><h2>Parc électrique & recharge</h2></div></div>{{ dispersion_html|safe }}</section></div>
+
+ <section class="panel" id="comparaison"><div class="panel-header"><div><span class="eyebrow dark">DONNÉES & TRANSPARENCE</span><h2>Départements sélectionnés</h2><p>Tri : {{ nom_critere }}. Chaque colonne est un indicateur séparé ; aucun score global.</p></div><a class="download" href="{% url 'telecharger_resultats' %}?{{ query_export }}">↓ Exporter CSV (filtres appliqués)</a></div>
+ <div class="table-wrap"><table><caption class="sr-only">Indicateurs par département</caption><thead><tr><th scope="col">Rang</th><th scope="col">Département</th>{% for h in entetes %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in tableau %}<tr data-departement="{{ r.departement }}" {% if r.selectionne %}class="selected-row"{% endif %}><td>{{ r.rang }}</td><td><a href="?{{ query_sans_dep }}&dep={{ r.departement }}#carte"><span class="dep-badge">{{ r.departement }}</span> {{ r.nom }}</a></td>{% for c in r.cellules %}<td>{{ c|default_if_none:'—' }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="9">Aucun département ne correspond aux filtres.</td></tr>{% endfor %}</tbody></table></div></section>
+
+ <section class="panel" id="ml"><div class="panel-header"><div><span class="eyebrow dark">MACHINE LEARNING · EXPÉRIMENTAL</span><h2>Estimation du parc électrique en {{ ml.annee_cible|default:"2027" }}</h2><p>Estimation distincte des observations ; elle n'entre dans aucun classement.</p></div></div>
+ {% if not ml %}<p>Exécuter <code>02_ml_parc_ve.ipynb</code> pour produire l'estimation.</p>
+ {% elif not ml.faisable %}<p class="form-error">Estimation non publiée : {{ ml.raison }}</p>
+ {% else %}
+   {% if ml.fictif %}<p class="form-error">Séries fictives : estimation de démonstration uniquement.</p>{% endif %}
+   <p class="hint">Modèle retenu par backtesting ({{ ml.annees.0 }}–{{ ml.annees.1 }}, horizon {{ ml.horizon }} an) : <b>{{ ml.libelle_modele }}</b> — erreur relative moyenne {{ ml.mape_modele_pct }} % contre {{ ml.mape_reference_pct }} % pour la référence naïve. Intervalle : erreurs observées en backtest (quantiles 10–90 %).</p>
+   <div class="table-wrap"><table><thead><tr><th>Département</th><th>Parc observé ({{ ml.annees.1 }})</th><th>Estimation {{ ml.annee_cible }}</th><th>Intervalle</th><th>Croissance annuelle estimée</th></tr></thead><tbody>{% for r in ml.lignes %}<tr><td><span class="dep-badge">{{ r.departement }}</span> {{ r.nom }}</td><td>{{ r.ve_derniere_obs|floatformat:0 }}</td><td>{{ r.ve_estime|floatformat:0 }}</td><td>{{ r.ve_estime_bas|floatformat:0 }} – {{ r.ve_estime_haut|floatformat:0 }}</td><td>{{ r.croissance_estimee_pct|floatformat:1 }} %</td></tr>{% endfor %}</tbody></table></div>
+   <details class="details-block"><summary>Métriques de backtest de tous les modèles</summary><div class="table-wrap"><table><thead><tr><th>Modèle</th><th>MAE (véhicules)</th><th>RMSE</th><th>MAPE (%)</th><th>Prévisions testées</th></tr></thead><tbody>{% for m in ml.metriques %}<tr><td>{{ m.libelle }}</td><td>{{ m.MAE|floatformat:0 }}</td><td>{{ m.RMSE|floatformat:0 }}</td><td>{{ m.MAPE_pct|floatformat:2 }}</td><td>{{ m.n_prevision }}</td></tr>{% endfor %}</tbody></table></div></details>
+ {% endif %}</section>
+
+ <section class="panel" id="qualite"><div class="panel-header"><div><span class="eyebrow dark">QUALITÉ DES DONNÉES</span><h2>Ce qui a été écarté ou signalé</h2><p>Aucune ligne n'est attribuée au hasard à un département.</p></div></div>
+ <div class="quality-grid">
+   <div><strong>{{ qualite.IRVE.points_exploitables_idf|default:"—" }}</strong><span>points publics retenus en IDF</span></div>
+   <div><strong>{{ qualite.IRVE.acces_reserve_exclus_idf|default:"0" }}</strong><span>points à accès réservé exclus</span></div>
+   <div><strong>{{ qualite.IRVE.code_commune_hors_referentiel_idf|default:"0" }}</strong><span>codes communes hors référentiel INSEE</span></div>
+   <div><strong>{{ qualite.IRVE.code_commune_absent_france|default:"0" }} / {{ qualite.IRVE.code_commune_invalide_france|default:"0" }}</strong><span>codes absents / invalides (France)</span></div>
+   <div><strong>{{ qualite.IRVE.doublons_identifiant_idf|default:"0" }}</strong><span>doublons d'identifiant supprimés</span></div>
+   <div><strong>{{ qualite.IRVE.date_mise_en_service_manquante_idf|default:"0" }}</strong><span>points sans date de mise en service</span></div>
+   <div><strong>{{ qualite.SDES.effectifs_manquants_idf|default:"0" }}</strong><span>effectifs SDES manquants ou secrets</span></div>
+ </div>
+ <p class="hint">Ratio points / VE : {{ statut.base_ratio|default:"non renseigné" }}.</p>
+ {% if qualite.limites %}<ul class="limits">{% for l in qualite.limites %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}</section>
+
+ <section class="panel" id="dictionnaire"><div class="panel-header"><div><span class="eyebrow dark">DICTIONNAIRE</span><h2>Définitions, unités, dates et sources</h2></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Indicateur</th><th>Définition</th><th>Unité</th><th>Date de référence</th><th>Source</th></tr></thead><tbody>{% for d in dictionnaire %}<tr><td><b>{{ d.label }}</b></td><td>{{ d.definition }}</td><td>{{ d.unite }}</td><td>{{ d.date }}</td><td>{{ d.source }}</td></tr>{% endfor %}</tbody></table></div></section>
+ {% endif %}
+ <section class="method" id="methode"><h3>À propos de cette analyse</h3><p class="research-question">Quels sont les départements d'Île-de-France où cofinancer en priorité de nouvelles bornes de recharge publiques en 2027, selon le nombre de points de charge pour les véhicules électriques et l'évolution du parc électrique ?</p><div class="method-cols"><p>⚡ <b>IRVE :</b> points de charge distincts en accès libre ; l'historique est reconstitué par la date de mise en service. Il ne faut pas confondre point de charge et station.</p><p>◉ <b>SDES :</b> voitures particulières 100 % électriques, localisées par immatriculation ; le parc mesuré au 1er janvier n'est pas l'usage réel des bornes.</p><p>▦ <b>Limites :</b> sans données de puissance, disponibilités, recharge privée, coûts ou fréquentation ; ne pas déduire une causalité ou un budget à partir des seuls ratios.</p></div></section>
+ <footer><span>⚡ Projet IA S1 · PRJ450 · École 89 · M1 Data & IA</span><span>Jupyter · Django · Plotly · Leaflet — les données fictives ne constituent pas une analyse officielle.</span></footer>
+</main>
+</body></html>

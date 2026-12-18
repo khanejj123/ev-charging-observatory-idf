@@ -1,0 +1,140 @@
+# EV Charging Observatory — Île-de-France
+
+A decision-support observatory that answers one question:
+
+> **In which Île-de-France départements should new public EV charging points be co-funded first in 2027,
+> given the current number of charging points and the growth of the electric car fleet?**
+
+It combines a reproducible data pipeline (Jupyter + tested Python modules), separate indicators (no opaque
+composite score), an experimental ML forecast of the 2027 EV fleet with chronological backtesting, and a Django
+dashboard with an interactive map, filters and CSV export.
+
+Project PRJ450 (S1), Master 1 Data & Artificial Intelligence, **École 89**, 2026.
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![Django](https://img.shields.io/badge/Django-5.2-green) ![pandas](https://img.shields.io/badge/pandas-2.x-150458) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.x-f7931e) ![Tests](https://img.shields.io/badge/tests-32%20passing-brightgreen)
+
+![Charging points per département](resultats/graphiques/01_points_charge_par_departement.png)
+
+## Data sources (open data)
+
+| Data | Source | Use |
+|---|---|---|
+| Charging points | [IRVE consolidated file, data.gouv.fr](https://www.data.gouv.fr/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve) | public points, access type, commissioning dates |
+| Vehicle fleet | [SDES road vehicle fleet (DiDo)](https://www.data.gouv.fr/datasets/parc-de-vehicules-routiers) | 100 % electric passenger cars per municipality and year |
+| Population | INSEE legal populations via [geo.api.gouv.fr](https://geo.api.gouv.fr) | per-capita ratios, municipality code checks |
+| Boundaries | [IGN Admin Express 2026](https://www.data.gouv.fr/datasets/contours-administratifs) (ODbL) | map and areas |
+
+`telecharger_donnees.py` downloads the files and writes a provenance manifest (URL, date, SHA-256) to
+`donnees_brutes/sources_telechargement.json`. The raw CSVs (~350 MB) are not versioned.
+
+## Method
+
+- **IRVE cleaning**: one row per charging point. Restricted-access points are excluded. Missing, invalid or
+  unknown municipality codes are counted and never guessed. Duplicates keep the latest update.
+- **SDES cleaning**: battery-electric passenger cars only. Long and wide formats are supported. Statistically
+  secret values stay missing, never 0.
+- **Indicators**: charging points (snapshot and at 1 January), growth of points, EV fleet and its growth, points
+  per N EVs, per 10,000 inhabitants and per 100 km². Every indicator is documented in
+  `resultats/dictionnaire_indicateurs.csv`.
+- **Decision support**: four separate rankings (volume, fleet growth, coverage per EV, coverage per capita).
+  A département in the top 3 of several rankings is a **signal to examine**, not a decision.
+- **ML (experimental)**: naive baselines, linear and log-linear trends, and a Random Forest on the panel of the
+  8 départements. They are evaluated by rolling-origin chronological backtesting (no future data in training)
+  with MAE, RMSE and MAPE, plus an empirical prediction interval. The forecast is never used in the rankings.
+
+## Results (official data: fleet at 1 January 2025 and 2026, IRVE extracted on 2026-11-27)
+
+| Rank | Fewest public points | Fastest EV fleet growth | Fewest points per 100 EVs | Fewest points per 10,000 inhabitants |
+|---|---|---|---|---|
+| 1 | Seine-Saint-Denis | Hauts-de-Seine | Hauts-de-Seine | Seine-Saint-Denis |
+| 2 | Val-d'Oise | Paris | Yvelines | Val-d'Oise |
+| 3 | Essonne | Val-d'Oise | Essonne | Essonne |
+
+Départements in the top 3 of at least two rankings: **Val-d'Oise, Essonne, Seine-Saint-Denis, Hauts-de-Seine**.
+
+28 % of the charging points have no commissioning date, so the points-per-EV ratio uses the IRVE snapshot
+instead of date-aligned counts. The pipeline reports this choice explicitly.
+
+**ML backtest (32 one-year-ahead forecasts):**
+
+| Model | MAE | RMSE | MAPE |
+|---|---|---|---|
+| Random Forest (8-département panel) | 1,430 | 2,013 | **6.8 %** |
+| Baseline: last growth rate extended | 1,613 | 2,236 | 7.6 % |
+| Log-linear trend (5 years) | 3,133 | 4,128 | 14.2 % |
+| Linear trend (5 years) | 4,013 | 4,991 | 19.2 % |
+| Naive baseline (last value) | 5,898 | 6,798 | 27.4 % |
+
+The Random Forest beats the strongest baseline only slightly (6.8 % vs 7.6 % MAPE). The 2027 estimates and their
+intervals are in `resultats/ml/predictions_parc_2027.csv`.
+
+## Dashboard
+
+Django app (`observatoire/`):
+
+- Leaflet map with official boundaries, ~20,000 charging points drawn on a canvas, address search (IGN
+  Géoplateforme), 10 basemap themes and a "my location" button.
+- Plotly charts, advanced filters (départements, criterion, order, thresholds, top N) and a CSV export that
+  includes the mode, data vintages, sources and active filters.
+- 2027 estimate, data quality and indicator dictionary sections.
+- Full-screen intro animation generated by `scripts/generer_video_intro.py` from the real IGN boundaries.
+- A **demo mode** with synthetic data (`donnees_demo/`, generated by `scripts/generer_donnees_demo.py`) is
+  clearly flagged by an orange banner. The results committed in `resultats/` come from **official** data
+  (`resultats/statut_donnees.json`).
+
+## Installation
+
+```bash
+git clone https://github.com/khanejj123/ev-charging-observatory-idf.git
+cd ev-charging-observatory-idf
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+# source .venv/bin/activate       # macOS / Linux
+pip install -r requirements.txt
+
+python manage.py migrate
+python manage.py runserver        # dashboard on http://127.0.0.1:8000/ using the committed results
+```
+
+To rebuild everything from the official sources:
+
+```bash
+python telecharger_donnees.py                    # downloads IRVE, SDES and INSEE data
+python scripts/executer_notebooks.py --officiel  # runs notebooks 01 (analysis) and 02 (ML)
+```
+
+On Windows, the `01_…bat` to `04_…bat` scripts automate installation, download, analysis and dashboard start-up.
+
+## Tests
+
+```bash
+python manage.py test observatoire   # 32 tests: cleaning rules, indicators, ML (no future-data leakage), dashboard, map
+```
+
+## Project structure
+
+```
+01_analyse_bornes_IDF.ipynb   # cleaning, indicators, charts, map
+02_ml_parc_ve.ipynb           # ML forecast and backtesting
+telecharger_donnees.py        # official data download with provenance manifest
+src/                          # pipeline.py, indicateurs.py, ml_parc.py, visualisations.py, cartographie.py
+observatoire/                 # Django app: views, templates, static, tests
+resultats/                    # outputs shared by the notebooks and the dashboard (official run)
+donnees_demo/                 # synthetic demo data
+data/geo/                     # Île-de-France département boundaries (IGN 2026)
+scripts/                      # notebook runner, demo data and intro video generators, map tests
+docs/README_FR.md             # detailed French documentation
+AI_USAGE.md                   # declaration of generative-AI assistance
+```
+
+## Limitations
+
+- IRVE is a snapshot: points closed before the extraction are missing from the reconstructed history.
+- Vehicles are located at their registration address. Private charging, power, availability and actual usage
+  are not measured.
+- Recent SDES vintages can be revised.
+- The indicators show no causal link between charging points and EV purchases, and the project computes no budget.
+
+## Generative AI
+
+This project was built with ChatGPT and Claude, as declared in [`AI_USAGE.md`](AI_USAGE.md).

@@ -1,0 +1,63 @@
+{
+  "IRVE": {
+    "lignes_france": 181686,
+    "code_commune_absent_france": 51846,
+    "code_commune_invalide_france": 0,
+    "code_commune_hors_referentiel_idf": 248,
+    "lignes_idf_avant_nettoyage": 22387,
+    "acces_reserve_exclus_idf": 1527,
+    "acces_non_renseigne_idf": 0,
+    "sans_identifiant_idf": 0,
+    "doublons_identifiant_idf": 0,
+    "date_mise_en_service_manquante_idf": 5741,
+    "colonne_condition_acces": "condition_acces",
+    "points_exploitables_idf": 20612,
+    "coordonnees_absentes_ou_hors_idf": 24
+  },
+  "SDES": {
+    "lignes_france": 2128015,
+    "lignes_ve_vp_idf": 37776,
+    "effectifs_manquants_idf": 0,
+    "communes_invalides_ve_vp": 0,
+    "communes_sans_detail_000": 12,
+    "type_absent_suppose_vp": false,
+    "valeurs_energie_vues": [
+      "Biodiesel",
+      "Diesel",
+      "Diesel HNR",
+      "Diesel HR",
+      "Electrique",
+      "Essence",
+      "Essence HNR",
+      "Essence HR",
+      "Gaz",
+      "Gaz HNR",
+      "Gaz HR",
+      "Hydrogène et autre ZE",
+      "Inconnu"
+    ],
+    "valeurs_genre_vues": [
+      "AUTREPL",
+      "BUS",
+      "CAMION",
+      "CAMPCAR",
+      "CAMTTE",
+      "CAR",
+      "DERIVP",
+      "TRACTEUR",
+      "VASP",
+      "VP"
+    ]
+  },
+  "annee_precedente": 2025,
+  "annee_recente": 2026,
+  "taux_points_sans_date": 0.2785,
+  "limites": [
+    "IRVE : instantané à la date de téléchargement ; points fermés avant cette date absents de l'historique reconstitué.",
+    "VP 100 % électriques uniquement (la catégorie SDES peut regrouper électrique et hydrogène) ; VUL et hybrides exclus.",
+    "Un véhicule est localisé à l'adresse d'immatriculation, pas au lieu réel de recharge.",
+    "Recharge privée (domicile, entreprise), puissance, disponibilité et fréquentation non prises en compte.",
+    "Codes communes absents, invalides ou hors référentiel : comptés, jamais attribués à un département.",
+    "Les millésimes SDES les plus récents peuvent être provisoires et révisés."
+  ]
+}

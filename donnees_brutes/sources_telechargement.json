@@ -1,0 +1,39 @@
+{
+  "fichiers": {
+    "irve": {
+      "titre": "Base nationale consolidée IRVE - données statiques",
+      "fiche": "https://www.data.gouv.fr/api/1/datasets/beta-bases-nationales-des-points-de-recharge-pour-vehicules-electriques-en-france-irve/",
+      "url": "https://proxy.transport.data.gouv.fr/resource/consolidation-transport-irve-statique",
+      "parametres": null,
+      "fichier": "donnees_brutes\\irve_france.csv",
+      "sha256": "20bcd9c925bd5c7a4457ea1d52adb0cbd2bb6cd5ba1150457d35f30ae6d45178",
+      "date_utc": "2026-11-27T03:18:40+00:00"
+    },
+    "parc": {
+      "titre": "Parc routier communal SDES (DiDo)",
+      "fiche": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/1582861b-e042-4490-9161-6429d8229703",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/1582861b-e042-4490-9161-6429d8229703/csv",
+      "parametres": {
+        "withColumnName": "true",
+        "withColumnDescription": "false",
+        "withColumnUnit": "false"
+      },
+      "fichier": "donnees_brutes\\parc_ve_france.csv",
+      "sha256": "a3fa8333ee7c4feafa2025bf0497f4b39e75e1bbdf59431bf69e3a2c3accb1a6",
+      "date_utc": "2026-11-27T03:18:41+00:00"
+    },
+    "communes": {
+      "titre": "Communes d'Île-de-France et population municipale (INSEE)",
+      "url": "https://geo.api.gouv.fr/communes",
+      "parametres": {
+        "codeRegion": "11",
+        "fields": "code,nom,codeDepartement,population",
+        "format": "json"
+      },
+      "fichier": "donnees_brutes\\communes_idf.csv",
+      "date_utc": "2026-11-27T03:19:42+00:00",
+      "millesime_population": "dernières populations légales INSEE servies par geo.api.gouv.fr"
+    }
+  },
+  "date_telechargement_utc": "2026-11-27T03:21:46+00:00"
+}

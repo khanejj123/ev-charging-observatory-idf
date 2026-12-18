@@ -1,0 +1,22 @@
+# Python / Jupyter
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Django local state
+db.sqlite3
+/staticfiles/
+.env
+.env.*
+
+# Raw official downloads (re-created by telecharger_donnees.py, ~350 MB)
+donnees_brutes/*.csv
+
+# OS / IDE
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

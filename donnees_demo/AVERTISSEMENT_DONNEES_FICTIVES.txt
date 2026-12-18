@@ -1,0 +1,4 @@
+DONNÉES FICTIVES — usage exclusif : tester le code, les graphiques, la carte et le dashboard.
+Aucune conclusion ne peut être tirée sur les départements d'Île-de-France.
+Les codes communes sont réels ; les effectifs, populations et dates sont inventés.
+Régénération reproductible : python scripts/generer_donnees_demo.py

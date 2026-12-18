@@ -1,0 +1,6 @@
+﻿modele,MAE,RMSE,MAPE_pct,n_prevision,libelle
+foret_aleatoire,1430.4978,2013.1327,6.7634,32,Random Forest (panel des 8 départements)
+croissance_recente,1612.9877,2236.2407,7.6205,32,Référence : dernière croissance prolongée
+tendance_exponentielle,3133.406,4127.942,14.2164,32,Régression log-linéaire (5 ans)
+tendance_lineaire,4013.3719,4991.0411,19.1614,32,Régression linéaire (5 ans)
+naif,5898.2812,6798.0472,27.4127,32,Référence naïve (dernière valeur)

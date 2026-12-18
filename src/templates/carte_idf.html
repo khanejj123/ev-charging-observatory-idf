@@ -1,0 +1,22 @@
+<section class="idf-map-shell" aria-label="Carte interactive de l'Île-de-France">
+  <div class="idf-map-toolbar">
+    <div class="idf-map-tools">
+      <label>Indicateur <select class="idf-map-indicator" aria-label="Indicateur représenté sur la carte"></select></label>
+      <label>Département <select class="idf-map-department" aria-label="Choisir un département"></select></label>
+      <label>Thème de la carte <select class="idf-map-theme" aria-label="Thème du fond de carte"></select></label>
+    </div>
+    <div class="idf-map-actions">
+      <button type="button" class="idf-map-reset">↺ Vue régionale</button>
+      <button type="button" class="idf-map-fullscreen">⛶ Agrandir</button>
+    </div>
+  </div>
+  <div class="idf-map-demo" role="note"></div>
+  <div id="carte-interactive" class="idf-map-stage" aria-label="Plan et contours des départements. Utilisez les boutons plus et moins pour zoomer.">
+    <noscript>Activez JavaScript pour explorer la carte interactive. Les indicateurs restent disponibles dans le tableau du dashboard.</noscript>
+  </div>
+  <div class="idf-map-legend" aria-live="polite"></div>
+  <p class="idf-map-status" role="status" hidden></p>
+  <div class="idf-map-details" aria-live="polite"></div>
+  <div class="idf-map-source"></div>
+</section>
+<script type="application/json" id="idf-map-data">__MAP_DATA__</script>

@@ -1,0 +1,11 @@
+﻿indicateur,label,definition,unite,decimales,priorite_croissant,source,date
+points_charge,Points de charge publics (instantané),Points de charge distincts en accès libre recensés dans le fichier IRVE téléchargé.,points,0,True,IRVE consolidé (data.gouv.fr),Extraction IRVE du 2026-11-27
+points_charge_ref,Points publics en service au 1er janvier,Points en accès libre dont la date de mise en service est antérieure au 1er janvier 2026 (même date que le parc).,points,0,True,IRVE consolidé (data.gouv.fr),1er janvier 2026
+evolution_points_pct,Évolution des points publics,"(points en service au 01/01/2026 / points en service au 01/01/2025 − 1) × 100, d'après les dates de mise en service.",%,1,True,IRVE consolidé (data.gouv.fr),2025 → 2026
+ve_recent,Parc de voitures 100 % électriques,Voitures particulières (VP) 100 % électriques immatriculées dans le département.,véhicules,0,False,"SDES, parc de véhicules routiers (DiDo)",1er janvier 2026
+evolution_ve_pct,Évolution du parc électrique,(VE au 01/01/2026 / VE au 01/01/2025 − 1) × 100.,%,1,False,"SDES, parc de véhicules routiers (DiDo)",2025 → 2026
+variation_ve_absolue,Variation absolue du parc électrique,VE au 01/01/2026 − VE au 01/01/2025.,véhicules,0,False,"SDES, parc de véhicules routiers (DiDo)",2025 → 2026
+points_pour_100_ve,Points pour N véhicules électriques,"Points publics / VE × N. Numérateur : instantané IRVE (28% des points sans date de mise en service). Changer N change l'échelle, jamais le classement.",points / N VE,2,True,IRVE + SDES,Parc au 1er janvier 2026
+points_pour_10000_hab,Points pour 10 000 habitants,Points publics (instantané) / population municipale × 10 000.,points / 10 000 hab.,2,True,"IRVE + INSEE (populations légales, geo.api.gouv.fr)",Population dernières populations légales INSEE servies par geo.api.gouv.fr
+ve_pour_1000_hab,VE pour 1 000 habitants,VP électriques / population municipale × 1 000 : diffusion de l'électrique dans la population.,VE / 1 000 hab.,2,False,SDES + INSEE,Parc au 1er janvier 2026
+points_par_100_km2,Points pour 100 km²,Points publics (instantané) / surface du département × 100 (surface calculée sur les contours IGN).,points / 100 km²,1,True,IRVE + Admin Express IGN,Contours 2026

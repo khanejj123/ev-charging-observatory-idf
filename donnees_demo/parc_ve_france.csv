@@ -1,0 +1,577 @@
+code_commune,annee,energie,type_vehicule,parc
+75056,2015,Electrique,VP,263
+75056,2015,Hybride rechargeable,VP,184
+75056,2015,Electrique,VUL,24
+75115,2015,Electrique,VP,176
+75115,2015,Hybride rechargeable,VP,123
+75115,2015,Electrique,VUL,16
+75056,2016,Electrique,VP,468
+75056,2016,Hybride rechargeable,VP,327
+75056,2016,Electrique,VUL,42
+75115,2016,Electrique,VP,312
+75115,2016,Hybride rechargeable,VP,218
+75115,2016,Electrique,VUL,28
+75056,2017,Electrique,VP,818
+75056,2017,Hybride rechargeable,VP,573
+75056,2017,Electrique,VUL,74
+75115,2017,Electrique,VP,546
+75115,2017,Hybride rechargeable,VP,382
+75115,2017,Electrique,VUL,49
+75056,2018,Electrique,VP,1399
+75056,2018,Hybride rechargeable,VP,979
+75056,2018,Electrique,VUL,126
+75115,2018,Electrique,VP,932
+75115,2018,Hybride rechargeable,VP,653
+75115,2018,Electrique,VUL,84
+75056,2019,Electrique,VP,2407
+75056,2019,Hybride rechargeable,VP,1685
+75056,2019,Electrique,VUL,217
+75115,2019,Electrique,VP,1605
+75115,2019,Hybride rechargeable,VP,1123
+75115,2019,Electrique,VUL,144
+75056,2020,Electrique,VP,4164
+75056,2020,Hybride rechargeable,VP,2915
+75056,2020,Electrique,VUL,375
+75115,2020,Electrique,VP,2776
+75115,2020,Hybride rechargeable,VP,1943
+75115,2020,Electrique,VUL,250
+75056,2021,Electrique,VP,6883
+75056,2021,Hybride rechargeable,VP,4818
+75056,2021,Electrique,VUL,619
+75115,2021,Electrique,VP,4589
+75115,2021,Hybride rechargeable,VP,3212
+75115,2021,Electrique,VUL,413
+75056,2022,Electrique,VP,10638
+75056,2022,Hybride rechargeable,VP,7446
+75056,2022,Electrique,VUL,957
+75115,2022,Electrique,VP,7092
+75115,2022,Hybride rechargeable,VP,4964
+75115,2022,Electrique,VUL,638
+75056,2023,Electrique,VP,15198
+75056,2023,Hybride rechargeable,VP,10639
+75056,2023,Electrique,VUL,1368
+75115,2023,Electrique,VP,10132
+75115,2023,Hybride rechargeable,VP,7092
+75115,2023,Electrique,VUL,912
+75056,2024,Electrique,VP,20558
+75056,2024,Hybride rechargeable,VP,14390
+75056,2024,Electrique,VUL,1850
+75115,2024,Electrique,VP,13705
+75115,2024,Hybride rechargeable,VP,9594
+75115,2024,Electrique,VUL,1233
+75056,2025,Electrique,VP,26516
+75056,2025,Hybride rechargeable,VP,18562
+75056,2025,Electrique,VUL,2386
+75115,2025,Electrique,VP,17678
+75115,2025,Hybride rechargeable,VP,12374
+75115,2025,Electrique,VUL,1591
+75056,2026,Electrique,VP,30364
+75056,2026,Hybride rechargeable,VP,21255
+75056,2026,Electrique,VUL,2733
+75115,2026,Electrique,VP,20243
+75115,2026,Hybride rechargeable,VP,14170
+75115,2026,Electrique,VUL,1822
+77288,2015,Electrique,VP,151
+77288,2015,Hybride rechargeable,VP,106
+77288,2015,Electrique,VUL,14
+77108,2015,Electrique,VP,101
+77108,2015,Hybride rechargeable,VP,70
+77108,2015,Electrique,VUL,9
+77288,2016,Electrique,VP,271
+77288,2016,Hybride rechargeable,VP,190
+77288,2016,Electrique,VUL,24
+77108,2016,Electrique,VP,181
+77108,2016,Hybride rechargeable,VP,127
+77108,2016,Electrique,VUL,16
+77288,2017,Electrique,VP,469
+77288,2017,Hybride rechargeable,VP,328
+77288,2017,Electrique,VUL,42
+77108,2017,Electrique,VP,313
+77108,2017,Hybride rechargeable,VP,219
+77108,2017,Electrique,VUL,28
+77288,2018,Electrique,VP,838
+77288,2018,Hybride rechargeable,VP,587
+77288,2018,Electrique,VUL,75
+77108,2018,Electrique,VP,559
+77108,2018,Hybride rechargeable,VP,391
+77108,2018,Electrique,VUL,50
+77288,2019,Electrique,VP,1430
+77288,2019,Hybride rechargeable,VP,1001
+77288,2019,Electrique,VUL,129
+77108,2019,Electrique,VP,953
+77108,2019,Hybride rechargeable,VP,667
+77108,2019,Electrique,VUL,86
+77288,2020,Electrique,VP,2425
+77288,2020,Hybride rechargeable,VP,1698
+77288,2020,Electrique,VUL,218
+77108,2020,Electrique,VP,1617
+77108,2020,Hybride rechargeable,VP,1132
+77108,2020,Electrique,VUL,146
+77288,2021,Electrique,VP,3990
+77288,2021,Hybride rechargeable,VP,2793
+77288,2021,Electrique,VUL,359
+77108,2021,Electrique,VP,2660
+77108,2021,Hybride rechargeable,VP,1862
+77108,2021,Electrique,VUL,239
+77288,2022,Electrique,VP,5939
+77288,2022,Hybride rechargeable,VP,4157
+77288,2022,Electrique,VUL,535
+77108,2022,Electrique,VP,3959
+77108,2022,Hybride rechargeable,VP,2772
+77108,2022,Electrique,VUL,356
+77288,2023,Electrique,VP,8948
+77288,2023,Hybride rechargeable,VP,6264
+77288,2023,Electrique,VUL,805
+77108,2023,Electrique,VP,5966
+77108,2023,Hybride rechargeable,VP,4176
+77108,2023,Electrique,VUL,537
+77288,2024,Electrique,VP,12028
+77288,2024,Hybride rechargeable,VP,8420
+77288,2024,Electrique,VUL,1083
+77108,2024,Electrique,VP,8019
+77108,2024,Hybride rechargeable,VP,5613
+77108,2024,Electrique,VUL,722
+77288,2025,Electrique,VP,15153
+77288,2025,Hybride rechargeable,VP,10607
+77288,2025,Electrique,VUL,1364
+77108,2025,Electrique,VP,10102
+77108,2025,Hybride rechargeable,VP,7071
+77108,2025,Electrique,VUL,909
+77288,2026,Electrique,VP,17856
+77288,2026,Hybride rechargeable,VP,12499
+77288,2026,Electrique,VUL,1607
+77108,2026,Electrique,VP,11904
+77108,2026,Hybride rechargeable,VP,8333
+77108,2026,Electrique,VUL,1071
+78646,2015,Electrique,VP,203
+78646,2015,Hybride rechargeable,VP,142
+78646,2015,Electrique,VUL,18
+78297,2015,Electrique,VP,135
+78297,2015,Hybride rechargeable,VP,95
+78297,2015,Electrique,VUL,12
+78646,2016,Electrique,VP,365
+78646,2016,Hybride rechargeable,VP,256
+78646,2016,Electrique,VUL,33
+78297,2016,Electrique,VP,243
+78297,2016,Hybride rechargeable,VP,170
+78297,2016,Electrique,VUL,22
+78646,2017,Electrique,VP,655
+78646,2017,Hybride rechargeable,VP,459
+78646,2017,Electrique,VUL,59
+78297,2017,Electrique,VP,437
+78297,2017,Hybride rechargeable,VP,306
+78297,2017,Electrique,VUL,39
+78646,2018,Electrique,VP,1125
+78646,2018,Hybride rechargeable,VP,788
+78646,2018,Electrique,VUL,101
+78297,2018,Electrique,VP,750
+78297,2018,Hybride rechargeable,VP,525
+78297,2018,Electrique,VUL,68
+78646,2019,Electrique,VP,1997
+78646,2019,Hybride rechargeable,VP,1398
+78646,2019,Electrique,VUL,180
+78297,2019,Electrique,VP,1331
+78297,2019,Hybride rechargeable,VP,932
+78297,2019,Electrique,VUL,120
+78646,2020,Electrique,VP,3217
+78646,2020,Hybride rechargeable,VP,2252
+78646,2020,Electrique,VUL,290
+78297,2020,Electrique,VP,2145
+78297,2020,Hybride rechargeable,VP,1501
+78297,2020,Electrique,VUL,193
+78646,2021,Electrique,VP,5487
+78646,2021,Hybride rechargeable,VP,3841
+78646,2021,Electrique,VUL,494
+78297,2021,Electrique,VP,3658
+78297,2021,Hybride rechargeable,VP,2561
+78297,2021,Electrique,VUL,329
+78646,2022,Electrique,VP,8336
+78646,2022,Hybride rechargeable,VP,5835
+78646,2022,Electrique,VUL,750
+78297,2022,Electrique,VP,5557
+78297,2022,Hybride rechargeable,VP,3890
+78297,2022,Electrique,VUL,500
+78646,2023,Electrique,VP,12209
+78646,2023,Hybride rechargeable,VP,8547
+78646,2023,Electrique,VUL,1099
+78297,2023,Electrique,VP,8140
+78297,2023,Hybride rechargeable,VP,5698
+78297,2023,Electrique,VUL,733
+78646,2024,Electrique,VP,16587
+78646,2024,Hybride rechargeable,VP,11611
+78646,2024,Electrique,VUL,1493
+78297,2024,Electrique,VP,11058
+78297,2024,Hybride rechargeable,VP,7741
+78297,2024,Electrique,VUL,995
+78646,2025,Electrique,VP,21028
+78646,2025,Hybride rechargeable,VP,14719
+78646,2025,Electrique,VUL,1892
+78297,2025,Electrique,VP,14018
+78297,2025,Hybride rechargeable,VP,9813
+78297,2025,Electrique,VUL,1262
+78646,2026,Electrique,VP,24421
+78646,2026,Hybride rechargeable,VP,17094
+78646,2026,Electrique,VUL,2198
+78297,2026,Electrique,VP,16280
+78297,2026,Hybride rechargeable,VP,11396
+78297,2026,Electrique,VUL,1465
+91228,2015,Electrique,VP,156
+91228,2015,Hybride rechargeable,VP,110
+91228,2015,Electrique,VUL,14
+91377,2015,Electrique,VP,104
+91377,2015,Hybride rechargeable,VP,73
+91377,2015,Electrique,VUL,9
+91228,2016,Electrique,VP,267
+91228,2016,Hybride rechargeable,VP,187
+91228,2016,Electrique,VUL,24
+91377,2016,Electrique,VP,178
+91377,2016,Hybride rechargeable,VP,125
+91377,2016,Electrique,VUL,16
+91228,2017,Electrique,VP,456
+91228,2017,Hybride rechargeable,VP,319
+91228,2017,Electrique,VUL,41
+91377,2017,Electrique,VP,304
+91377,2017,Hybride rechargeable,VP,213
+91377,2017,Electrique,VUL,27
+91228,2018,Electrique,VP,830
+91228,2018,Hybride rechargeable,VP,581
+91228,2018,Electrique,VUL,75
+91377,2018,Electrique,VP,554
+91377,2018,Hybride rechargeable,VP,387
+91377,2018,Electrique,VUL,50
+91228,2019,Electrique,VP,1381
+91228,2019,Hybride rechargeable,VP,967
+91228,2019,Electrique,VUL,124
+91377,2019,Electrique,VP,921
+91377,2019,Hybride rechargeable,VP,645
+91377,2019,Electrique,VUL,83
+91228,2020,Electrique,VP,2395
+91228,2020,Hybride rechargeable,VP,1677
+91228,2020,Electrique,VUL,216
+91377,2020,Electrique,VP,1597
+91377,2020,Hybride rechargeable,VP,1118
+91377,2020,Electrique,VUL,144
+91228,2021,Electrique,VP,3878
+91228,2021,Hybride rechargeable,VP,2715
+91228,2021,Electrique,VUL,349
+91377,2021,Electrique,VP,2585
+91377,2021,Hybride rechargeable,VP,1810
+91377,2021,Electrique,VUL,233
+91228,2022,Electrique,VP,6091
+91228,2022,Hybride rechargeable,VP,4263
+91228,2022,Electrique,VUL,548
+91377,2022,Electrique,VP,4060
+91377,2022,Hybride rechargeable,VP,2842
+91377,2022,Electrique,VUL,365
+91228,2023,Electrique,VP,8781
+91228,2023,Hybride rechargeable,VP,6146
+91228,2023,Electrique,VUL,790
+91377,2023,Electrique,VP,5854
+91377,2023,Hybride rechargeable,VP,4098
+91377,2023,Electrique,VUL,527
+91228,2024,Electrique,VP,11718
+91228,2024,Hybride rechargeable,VP,8203
+91228,2024,Electrique,VUL,1055
+91377,2024,Electrique,VP,7812
+91377,2024,Hybride rechargeable,VP,5469
+91377,2024,Electrique,VUL,703
+91228,2025,Electrique,VP,14532
+91228,2025,Hybride rechargeable,VP,10173
+91228,2025,Electrique,VUL,1308
+91377,2025,Electrique,VP,9688
+91377,2025,Hybride rechargeable,VP,6782
+91377,2025,Electrique,VUL,872
+91228,2026,Electrique,VP,17834
+91228,2026,Hybride rechargeable,VP,12484
+91228,2026,Electrique,VUL,1605
+91377,2026,Electrique,VP,11889
+91377,2026,Hybride rechargeable,VP,8322
+91377,2026,Electrique,VUL,1070
+92050,2015,Electrique,VP,266
+92050,2015,Hybride rechargeable,VP,186
+92050,2015,Electrique,VUL,24
+92026,2015,Electrique,VP,177
+92026,2015,Hybride rechargeable,VP,124
+92026,2015,Electrique,VUL,16
+92050,2016,Electrique,VP,487
+92050,2016,Hybride rechargeable,VP,341
+92050,2016,Electrique,VUL,44
+92026,2016,Electrique,VP,325
+92026,2016,Hybride rechargeable,VP,227
+92026,2016,Electrique,VUL,29
+92050,2017,Electrique,VP,841
+92050,2017,Hybride rechargeable,VP,589
+92050,2017,Electrique,VUL,76
+92026,2017,Electrique,VP,561
+92026,2017,Hybride rechargeable,VP,393
+92026,2017,Electrique,VUL,50
+92050,2018,Electrique,VP,1490
+92050,2018,Hybride rechargeable,VP,1043
+92050,2018,Electrique,VUL,134
+92026,2018,Electrique,VP,994
+92026,2018,Hybride rechargeable,VP,696
+92026,2018,Electrique,VUL,89
+92050,2019,Electrique,VP,2638
+92050,2019,Hybride rechargeable,VP,1847
+92050,2019,Electrique,VUL,237
+92026,2019,Electrique,VP,1759
+92026,2019,Hybride rechargeable,VP,1231
+92026,2019,Electrique,VUL,158
+92050,2020,Electrique,VP,4231
+92050,2020,Hybride rechargeable,VP,2961
+92050,2020,Electrique,VUL,381
+92026,2020,Electrique,VP,2820
+92026,2020,Hybride rechargeable,VP,1974
+92026,2020,Electrique,VUL,254
+92050,2021,Electrique,VP,7113
+92050,2021,Hybride rechargeable,VP,4979
+92050,2021,Electrique,VUL,640
+92026,2021,Electrique,VP,4742
+92026,2021,Hybride rechargeable,VP,3320
+92026,2021,Electrique,VUL,427
+92050,2022,Electrique,VP,11182
+92050,2022,Hybride rechargeable,VP,7827
+92050,2022,Electrique,VUL,1006
+92026,2022,Electrique,VP,7455
+92026,2022,Hybride rechargeable,VP,5218
+92026,2022,Electrique,VUL,671
+92050,2023,Electrique,VP,16559
+92050,2023,Hybride rechargeable,VP,11592
+92050,2023,Electrique,VUL,1490
+92026,2023,Electrique,VP,11040
+92026,2023,Hybride rechargeable,VP,7728
+92026,2023,Electrique,VUL,994
+92050,2024,Electrique,VP,21921
+92050,2024,Hybride rechargeable,VP,15345
+92050,2024,Electrique,VUL,1973
+92026,2024,Electrique,VP,14614
+92026,2024,Hybride rechargeable,VP,10230
+92026,2024,Electrique,VUL,1315
+92050,2025,Electrique,VP,27901
+92050,2025,Hybride rechargeable,VP,19531
+92050,2025,Electrique,VUL,2511
+92026,2025,Electrique,VP,18601
+92026,2025,Hybride rechargeable,VP,13021
+92026,2025,Electrique,VUL,1674
+92050,2026,Electrique,VP,33140
+92050,2026,Hybride rechargeable,VP,23198
+92050,2026,Electrique,VUL,2983
+92026,2026,Electrique,VP,22094
+92026,2026,Hybride rechargeable,VP,15465
+92026,2026,Electrique,VUL,1988
+93008,2015,Electrique,VP,105
+93008,2015,Hybride rechargeable,VP,74
+93008,2015,Electrique,VUL,9
+93066,2015,Electrique,VP,70
+93066,2015,Hybride rechargeable,VP,49
+93066,2015,Electrique,VUL,6
+93008,2016,Electrique,VP,189
+93008,2016,Hybride rechargeable,VP,132
+93008,2016,Electrique,VUL,17
+93066,2016,Electrique,VP,126
+93066,2016,Hybride rechargeable,VP,88
+93066,2016,Electrique,VUL,11
+93008,2017,Electrique,VP,332
+93008,2017,Hybride rechargeable,VP,233
+93008,2017,Electrique,VUL,30
+93066,2017,Electrique,VP,221
+93066,2017,Hybride rechargeable,VP,155
+93066,2017,Electrique,VUL,20
+93008,2018,Electrique,VP,573
+93008,2018,Hybride rechargeable,VP,401
+93008,2018,Electrique,VUL,52
+93066,2018,Electrique,VP,382
+93066,2018,Hybride rechargeable,VP,267
+93066,2018,Electrique,VUL,34
+93008,2019,Electrique,VP,994
+93008,2019,Hybride rechargeable,VP,696
+93008,2019,Electrique,VUL,89
+93066,2019,Electrique,VP,663
+93066,2019,Hybride rechargeable,VP,464
+93066,2019,Electrique,VUL,60
+93008,2020,Electrique,VP,1743
+93008,2020,Hybride rechargeable,VP,1220
+93008,2020,Electrique,VUL,157
+93066,2020,Electrique,VP,1162
+93066,2020,Hybride rechargeable,VP,814
+93066,2020,Electrique,VUL,105
+93008,2021,Electrique,VP,2828
+93008,2021,Hybride rechargeable,VP,1980
+93008,2021,Electrique,VUL,255
+93066,2021,Electrique,VP,1885
+93066,2021,Hybride rechargeable,VP,1320
+93066,2021,Electrique,VUL,170
+93008,2022,Electrique,VP,4252
+93008,2022,Hybride rechargeable,VP,2976
+93008,2022,Electrique,VUL,383
+93066,2022,Electrique,VP,2835
+93066,2022,Hybride rechargeable,VP,1984
+93066,2022,Electrique,VUL,255
+93008,2023,Electrique,VP,6349
+93008,2023,Hybride rechargeable,VP,4444
+93008,2023,Electrique,VUL,571
+93066,2023,Electrique,VP,4233
+93066,2023,Hybride rechargeable,VP,2963
+93066,2023,Electrique,VUL,381
+93008,2024,Electrique,VP,8647
+93008,2024,Hybride rechargeable,VP,6053
+93008,2024,Electrique,VUL,778
+93066,2024,Electrique,VP,5765
+93066,2024,Hybride rechargeable,VP,4035
+93066,2024,Electrique,VUL,519
+93008,2025,Electrique,VP,10363
+93008,2025,Hybride rechargeable,VP,7254
+93008,2025,Electrique,VUL,933
+93066,2025,Electrique,VP,6909
+93066,2025,Hybride rechargeable,VP,4836
+93066,2025,Electrique,VUL,622
+93008,2026,Electrique,VP,12368
+93008,2026,Hybride rechargeable,VP,8658
+93008,2026,Electrique,VUL,1113
+93066,2026,Electrique,VP,8246
+93066,2026,Hybride rechargeable,VP,5772
+93066,2026,Electrique,VUL,742
+94028,2015,Electrique,VP,144
+94028,2015,Hybride rechargeable,VP,101
+94028,2015,Electrique,VUL,13
+94068,2015,Electrique,VP,96
+94068,2015,Hybride rechargeable,VP,67
+94068,2015,Electrique,VUL,9
+94028,2016,Electrique,VP,261
+94028,2016,Hybride rechargeable,VP,183
+94028,2016,Electrique,VUL,24
+94068,2016,Electrique,VP,174
+94068,2016,Hybride rechargeable,VP,122
+94068,2016,Electrique,VUL,16
+94028,2017,Electrique,VP,465
+94028,2017,Hybride rechargeable,VP,325
+94028,2017,Electrique,VUL,42
+94068,2017,Electrique,VP,310
+94068,2017,Hybride rechargeable,VP,217
+94068,2017,Electrique,VUL,28
+94028,2018,Electrique,VP,790
+94028,2018,Hybride rechargeable,VP,553
+94028,2018,Electrique,VUL,71
+94068,2018,Electrique,VP,527
+94068,2018,Hybride rechargeable,VP,369
+94068,2018,Electrique,VUL,47
+94028,2019,Electrique,VP,1365
+94028,2019,Hybride rechargeable,VP,955
+94028,2019,Electrique,VUL,123
+94068,2019,Electrique,VP,910
+94068,2019,Hybride rechargeable,VP,637
+94068,2019,Electrique,VUL,82
+94028,2020,Electrique,VP,2315
+94028,2020,Hybride rechargeable,VP,1620
+94028,2020,Electrique,VUL,208
+94068,2020,Electrique,VP,1543
+94068,2020,Hybride rechargeable,VP,1080
+94068,2020,Electrique,VUL,139
+94028,2021,Electrique,VP,3757
+94028,2021,Hybride rechargeable,VP,2630
+94028,2021,Electrique,VUL,338
+94068,2021,Electrique,VP,2504
+94068,2021,Hybride rechargeable,VP,1753
+94068,2021,Electrique,VUL,225
+94028,2022,Electrique,VP,5718
+94028,2022,Hybride rechargeable,VP,4002
+94028,2022,Electrique,VUL,515
+94068,2022,Electrique,VP,3812
+94068,2022,Hybride rechargeable,VP,2668
+94068,2022,Electrique,VUL,343
+94028,2023,Electrique,VP,8103
+94028,2023,Hybride rechargeable,VP,5672
+94028,2023,Electrique,VUL,729
+94068,2023,Electrique,VP,5402
+94068,2023,Hybride rechargeable,VP,3782
+94068,2023,Electrique,VUL,486
+94028,2024,Electrique,VP,11190
+94028,2024,Hybride rechargeable,VP,7833
+94028,2024,Electrique,VUL,1007
+94068,2024,Electrique,VP,7460
+94068,2024,Hybride rechargeable,VP,5222
+94068,2024,Electrique,VUL,671
+94028,2025,Electrique,VP,14050
+94028,2025,Hybride rechargeable,VP,9835
+94028,2025,Electrique,VUL,1264
+94068,2025,Electrique,VP,9367
+94068,2025,Hybride rechargeable,VP,6557
+94068,2025,Electrique,VUL,843
+94028,2026,Electrique,VP,17392
+94028,2026,Hybride rechargeable,VP,12174
+94028,2026,Electrique,VUL,1565
+94068,2026,Electrique,VP,11594
+94068,2026,Hybride rechargeable,VP,8116
+94068,2026,Electrique,VUL,1044
+95500,2015,Electrique,VP,91
+95500,2015,Hybride rechargeable,VP,64
+95500,2015,Electrique,VUL,8
+95018,2015,Electrique,VP,61
+95018,2015,Hybride rechargeable,VP,43
+95018,2015,Electrique,VUL,5
+95500,2016,Electrique,VP,160
+95500,2016,Hybride rechargeable,VP,112
+95500,2016,Electrique,VUL,14
+95018,2016,Electrique,VP,107
+95018,2016,Hybride rechargeable,VP,75
+95018,2016,Electrique,VUL,10
+95500,2017,Electrique,VP,286
+95500,2017,Hybride rechargeable,VP,200
+95500,2017,Electrique,VUL,26
+95018,2017,Electrique,VP,191
+95018,2017,Hybride rechargeable,VP,134
+95018,2017,Electrique,VUL,17
+95500,2018,Electrique,VP,520
+95500,2018,Hybride rechargeable,VP,364
+95500,2018,Electrique,VUL,47
+95018,2018,Electrique,VP,346
+95018,2018,Hybride rechargeable,VP,243
+95018,2018,Electrique,VUL,31
+95500,2019,Electrique,VP,869
+95500,2019,Hybride rechargeable,VP,608
+95500,2019,Electrique,VUL,78
+95018,2019,Electrique,VP,579
+95018,2019,Hybride rechargeable,VP,406
+95018,2019,Electrique,VUL,52
+95500,2020,Electrique,VP,1497
+95500,2020,Hybride rechargeable,VP,1048
+95500,2020,Electrique,VUL,135
+95018,2020,Electrique,VP,998
+95018,2020,Hybride rechargeable,VP,699
+95018,2020,Electrique,VUL,90
+95500,2021,Electrique,VP,2437
+95500,2021,Hybride rechargeable,VP,1706
+95500,2021,Electrique,VUL,219
+95018,2021,Electrique,VP,1625
+95018,2021,Hybride rechargeable,VP,1137
+95018,2021,Electrique,VUL,146
+95500,2022,Electrique,VP,3796
+95500,2022,Hybride rechargeable,VP,2657
+95500,2022,Electrique,VUL,342
+95018,2022,Electrique,VP,2531
+95018,2022,Hybride rechargeable,VP,1771
+95018,2022,Electrique,VUL,228
+95500,2023,Electrique,VP,5525
+95500,2023,Hybride rechargeable,VP,3868
+95500,2023,Electrique,VUL,497
+95018,2023,Electrique,VP,3683
+95018,2023,Hybride rechargeable,VP,2578
+95018,2023,Electrique,VUL,332
+95500,2024,Electrique,VP,7573
+95500,2024,Hybride rechargeable,VP,5301
+95500,2024,Electrique,VUL,682
+95018,2024,Electrique,VP,5049
+95018,2024,Hybride rechargeable,VP,3534
+95018,2024,Electrique,VUL,454
+95500,2025,Electrique,VP,9491
+95500,2025,Hybride rechargeable,VP,6644
+95500,2025,Electrique,VUL,854
+95018,2025,Electrique,VP,6327
+95018,2025,Hybride rechargeable,VP,4429
+95018,2025,Electrique,VUL,569
+95500,2026,Electrique,VP,11139
+95500,2026,Hybride rechargeable,VP,7797
+95500,2026,Electrique,VUL,1003
+95018,2026,Electrique,VP,7426
+95018,2026,Hybride rechargeable,VP,5198
+95018,2026,Electrique,VUL,668

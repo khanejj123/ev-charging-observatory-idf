@@ -1,0 +1,20 @@
+{
+  "faisable": true,
+  "raison": "",
+  "annee_cible": 2027,
+  "fictif": false,
+  "mode": "officiel",
+  "modele": "foret_aleatoire",
+  "libelle_modele": "Random Forest (panel des 8 départements)",
+  "horizon": 1,
+  "annees": [
+    2011,
+    2026
+  ],
+  "intervalle_quantiles": [
+    -0.11400159789573468,
+    0.07758908996577243
+  ],
+  "mape_modele_pct": 6.76,
+  "mape_reference_pct": 27.41
+}

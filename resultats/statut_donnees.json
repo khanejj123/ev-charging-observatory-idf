@@ -1,0 +1,16 @@
+{
+  "mode": "officiel",
+  "fictif": false,
+  "generation_utc": "2026-11-27T22:54:29+00:00",
+  "annee_precedente": 2025,
+  "annee_recente": 2026,
+  "date_irve": "2026-11-27",
+  "annee_population": "dernières populations légales INSEE servies par geo.api.gouv.fr",
+  "source_irve": "donnees_brutes/irve_france.csv",
+  "source_parc": "donnees_brutes/parc_ve_france.csv",
+  "referentiel_communes": true,
+  "taux_points_sans_date": 0.2785,
+  "ratio_dates_alignees": false,
+  "base_ratio": "instantané IRVE (28% des points sans date de mise en service)",
+  "methode": "VP 100 % électriques ; points de charge IRVE distincts en accès libre ; aucune imputation."
+}
